@@ -117,5 +117,55 @@ public class ArraysEasyProblems {
         return i+1;
     }
 
+//Problem 5: Remove duplicates from the unsorted array
+    //Brute force 
+    public static void rempveDuplicatesUnsorted1(int[] arr) {
+    int[] marked = new int[arr.length];
+    int count = 0;
+    for(int i = 0; i < arr.length; i++) {
+        if (marked[i] == 1) continue;
+        for(int j = i+1; j < arr.length; j++) {
+            if (marked[j] == 0 && arr[i] == arr[j]) {
+                marked[j] = 1;
+                count++;
+            }
+            }
+        }
+    System.out.println(arr.length - count);
+
+    }
+
+    //Better
+    public static void rempveDuplicatesUnsorted2(int[] arr) {
+        int n = arr.length;
+        for(int i = 0; i < n; i++) {
+            for(int j = i+1; j < n; j++) {
+                if (arr[i] == arr[j]) {
+                    for(int k = j; k < n-1; k++) {
+                        arr[k] = arr[k + 1];
+                    }
+                    n--;
+                    j--;
+                }
+            }
+        }
+        System.out.println(n);
+    }
+
+    //better 2 
+    public static int rempveDuplicatesUnsorted3(int[] arr) {
+        Arrays.sort(arr);
+        int i = 0;
+        for(int j = 1; j < arr.length ;j++) {
+           if(arr[i] != arr[j]) {
+            i++;
+            arr[i] = arr[j];
+            
+           }
+        }
+        return i+1;
+    }
     
+    //optimal - hashset
+ 
 }
