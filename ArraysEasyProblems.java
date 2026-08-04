@@ -168,4 +168,30 @@ public class ArraysEasyProblems {
     
     //optimal - hashset
  
+//Problem 6: Rotate the array by one place 
+    //Brute Force Approach
+    public static void rotateArrayByOne1(int[] arr) {
+        int n = arr.length;
+        int[] temp = new int[n];
+        temp[n-1] = arr[0];
+        for(int i = 0; i < n-1; i++) {
+            temp[i] = arr[i+1];
+        }
+        for(int num: temp) {
+            System.out.println(num);
+        }
+    } 
+  
+    //Optimal Approach
+    //see the extra space that is being used by me is o(1) but for this algorithm i have used O(n) space as i have used the array
+    //Always clear the interviewer that what is the space used for this algo and what is the extra space used in this algo other than being provided
+    public static void rotateArrayByOne2(int[] arr) {
+        int n = arr.length;
+         int first = arr[0];
+        for(int i = 0; i < n-1; i++) {
+            arr[i] = arr[i+1];
+        }
+       arr[n-1] = first;
+        
+    } 
 }
