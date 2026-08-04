@@ -1,4 +1,6 @@
 import java.util.Arrays;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class ArraysEasyProblems {
     
@@ -85,4 +87,35 @@ public class ArraysEasyProblems {
         }
         return true;
     }
+
+//Problem 4: Remove duplicates from the array 
+    //Brute force approach 
+    public static int removeDuplicates1(int[] arr) {
+        Set<Integer> set = new TreeSet<>();
+        for (int num : arr) {
+            set.add(num);
+        }
+        int i = 0;
+        for (int num: set) {
+            arr[i++] = num;
+            System.out.println(arr[i]);
+        }
+        return i;
+        
+    }
+    
+    //Optimal
+    public static int removeDuplicates2(int[] arr) {
+        int i = 0;
+        for(int j = 1; j < arr.length ;j++) {
+           if(arr[i] != arr[j]) {
+            i++;
+            arr[i] = arr[j];
+            
+           }
+        }
+        return i+1;
+    }
+
+    
 }
