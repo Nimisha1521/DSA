@@ -74,4 +74,15 @@ public class ArraysEasyProblems {
         }
         return secondLargest;
     }
+
+//Problem 3: Check if the array is sorted
+    //Brute = better = optimal 
+    public static boolean isSorted(int[] arr) {
+        for (int i = 0; i < arr.length - 1; i++) {
+            if (arr[i] > arr[i+1]) {
+                return false;
+            }
+        }
+        return true;
+    }
 }
