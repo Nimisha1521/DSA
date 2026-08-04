@@ -88,7 +88,7 @@ public class ArraysEasyProblems {
         return true;
     }
 
-//Problem 4: Remove duplicates from the array 
+//Problem 4: Remove duplicates from the sorted array 
     //Brute force approach 
     public static int removeDuplicates1(int[] arr) {
         Set<Integer> set = new TreeSet<>();
