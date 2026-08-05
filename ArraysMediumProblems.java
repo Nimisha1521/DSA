@@ -289,4 +289,30 @@ public class ArraysMediumProblems {
         return maxSum;
     }
 
+//Problem 6: Best time to buy and sell the stock
+    ////Brute 
+    /// TC - O(N^2) SC - O(1)
+    public static int buySell1(int[] arr) {
+        int maxProfit = 0;
+        for(int i = 0; i < arr.length; i++) {
+            for(int j = i+1; j < arr.length; j++) {
+                int profit = arr[j] - arr[i];
+                maxProfit = Math.max(maxProfit, profit);
+            }
+        }
+        return maxProfit;
+    }
+
+    //optimal 
+    ////TC - O(N) SC - O(1)
+    public static int buySell2(int[] arr) {
+        int maxProfit = 0;
+        int minPrice = arr[0];
+        for(int price: arr) {
+            int cost = price - minPrice;
+            maxProfit = Math.max(maxProfit, cost);
+            minPrice = Math.min(minPrice, price);
+        }
+        return maxProfit;
+    }
 }
