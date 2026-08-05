@@ -565,4 +565,63 @@ public class ArraysEasyProblems {
         }
         return maxCount;
     }
+
+//Problem 16: single number 
+    //brute 
+    public static int singleNumber1(int[] arr) {
+        for(int i = 0; i < arr.length; i++) {
+            int count = 0;
+            for(int j = 0; j < arr.length; j++) {
+                if (arr[i] == arr[j]) {
+                    count++;
+                }
+            } 
+            if (count == 1) {
+                return arr[i];
+            }
+        }
+        return 0;
+    }
+
+    //Better - using hasharray 
+    public static int singleNumber2(int[] arr) {
+        int max = arr[0];
+        for(int num: arr) {
+            max = Math.max(max, num);
+        }
+        int[] hash = new int[max + 1];
+        for(int num: arr) {
+            hash[num]++;
+        }
+        for(int num: arr) {
+            if (hash[num] == 1) {
+                return num;
+            }
+        }
+        return -1;
+    }
+
+    //better - using hashmap better approachh for this questuion 
+    public static int singleNumber3(int[] arr) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for(int num: arr) {
+            map.put(num, map.getOrDefault(num, 0) + 1);
+        }
+        for(Integer key: map.keySet() ) {
+            if (map.get(key) == 1) {
+                return key;
+            }
+        }
+        return -1;
+        }
+
+    //optimal 
+    public static int singleNumber4(int[] arr) {
+        int xor = 0;
+        for (int num: arr) {
+            xor ^= num;
+        }
+        return xor;
+    }
+
 }
