@@ -165,8 +165,9 @@ public class ArraysMediumProblems {
         return (count > arr.length/2) ? majority : -1;
     }
 
-//Kadane algorithm 
+//Problem 4: Kadane algorithm 
     //Brute 
+    //TC - O(N^3) SC - O(1)
     public static int kadaneAlgo1(int[] arr) {
         int maxSum = Integer.MIN_VALUE;
         for(int i = 0; i < arr.length; i++) {
@@ -183,6 +184,7 @@ public class ArraysMediumProblems {
     }
 
     //Better
+    //TC - O(N^2) SC - O(1)
     public static int kadaneAlgo2(int[] arr) {
         int maxSum = Integer.MIN_VALUE;
         for(int i = 0; i < arr.length; i++) {
@@ -196,6 +198,7 @@ public class ArraysMediumProblems {
     }
 
     //optimal 
+    //TC - O(N) SC - O(1)
     public static int kadaneAlgo3(int[] arr) {
         int maxSum = arr[0];
         int currSum = 0;
