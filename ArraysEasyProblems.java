@@ -1,4 +1,6 @@
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -348,4 +350,61 @@ public class ArraysEasyProblems {
         }
         return -1;
     }
+
+ //Problem 11: Union of two sorted arrays 
+    //Brute force TC = O(n + m + k) => O(n+m) because k is small SC = O(2k) => O(n+m) the size of set and union is the same as k and where k <= n + m 
+    public static int[] unionSortedArrays1(int[] arr1, int[] arr2) {
+        Set<Integer> set = new TreeSet<>();
+        
+        for(int i = 0; i < arr1.length; i++) {
+            set.add(arr1[i]);
+        }
+        for(int i = 0; i < arr2.length; i++) {
+            set.add(arr2[i]);
+        }
+        int[] union = new int[set.size()]; 
+        int i = 0;
+        for(int num: set) {
+            union[i++] = num;
+        }
+    return union;
+    }
+    
+    //optimal approach 
+    //tc - O(n+m) sc - O(n + m)
+    public static List<Integer> unionSortedArrays2(int[] arr1, int[] arr2) {
+        List<Integer> union = new ArrayList<>();
+        //yaha union naam ka array banana sahi nahi rahega kyuki usme insert krne ke liye apko indices bhi lagenege 
+        int i = 0;
+        int j = 0;
+        while(i<arr1.length && j < arr2.length) {
+            if(arr1[i] < arr2[j]) {
+                if(union.size() == 0 || union.get(union.size() - 1) != arr1[i])
+              union.add(arr1[i]);
+               i++;
+            } else if(arr1[i] ==  arr2[j]) {
+                if(union.size() == 0 || union.get(union.size() - 1) != arr1[i])
+              union.add(arr1[i]);
+               i++;
+               j++;
+            } else {
+                if(union.size() == 0 || union.get(union.size() - 1) != arr2[j])
+                union.add(arr2[j]);
+                j++;
+            }
+        }
+        while (i < arr1.length) {
+            if(union.size() == 0 || union.get(union.size() - 1) != arr1[i])
+            union.add(arr1[i]);
+            i++;
+        }
+        while (j < arr2.length) {
+            if(union.size() == 0 || union.get(union.size() - 1) != arr2[j])
+            union.add(arr2[j]);
+            j++;
+        }
+
+        return union;
+    }
+
 }
