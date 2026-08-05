@@ -1,5 +1,7 @@
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ArraysMediumProblems {
@@ -315,4 +317,55 @@ public class ArraysMediumProblems {
         }
         return maxProfit;
     }
+
+/*Problem 7: Given an integer array nums of even length consisting of an equal number of positive and negative integers.Return the answer array in such a way that the given conditions are met:
+Every consecutive pair of integers have opposite signs.
+For all integers with the same sign, the order in which they were present in nums is preserved.
+The rearranged array begins with a positive integer.*/
+    //1st variety - the no of positives and negatives are equal 
+    //Brute
+    // TC - O(2N) SC - O(N)
+    public static int[] rearrange1(int[] arr) {
+        int[] positiveArr = new int[arr.length/2];
+        int[] negativeArr = new int[arr.length/2];
+        int pos = 0;
+        int neg = 0;
+        for(int num: arr) {
+            if(num > 0) {
+               positiveArr[pos++] = num;
+            } else {
+                negativeArr[neg++] = num;
+            }
+        }
+        pos = 0;
+        neg = 0;
+        for(int i = 0; i < arr.length; i++) {
+            if(i % 2 == 0) {
+                arr[i] = positiveArr[pos++];
+            } else {
+                arr[i] = negativeArr[neg++];
+            }
+        }
+        return arr;
+    }
+
+    //optimal // TC - O(2N) SC - O(N)
+    public static int[] rearrange2(int[] arr) {
+        int[] result = new int[arr.length];
+        int pos = 0;
+        int neg = 1;
+        for(int num: arr) {
+            if(num > 0) {
+               result[pos] = num;
+               pos = pos + 2;
+            } else {
+                result[neg] = num;
+                neg = neg + 2;
+            }
+        }
+        return result;
+    }
+
+    
+    
 }
