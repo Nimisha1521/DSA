@@ -304,4 +304,37 @@ public class ArraysEasyProblems {
 
     return arr;
 }
+
+//Problem 9: Moving zeroes to the end 
+    //Brute Force approach TC = O(n) SC = O(k) where k is the length of temp array 
+    public static int[] moveZeroesToEnd1(int[] arr) {
+        int[] temp = new int[arr.length];
+        int j = 0;
+        for(int i = 0; i < arr.length ; i++) {
+            if (arr[i] != 0) {
+                temp[j] = arr[i];
+                j++;
+            }
+        }
+        for(int i = 0; i < temp.length; i++) {
+            arr[i] = temp[i];
+        }
+        for(int i = temp.length; i < arr.length; i++) {
+            arr[i] = 0;
+        }
+        return arr;
+    }
+    //optimal approach TC = O(n) SC = O(1) no extra space used  
+    public static int[] moveZeroesToEnd2(int[] arr) {
+        int j = 0;
+        for(int i = 0; i < arr.length; i++) {
+            if (arr[i] != 0) {
+                int temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+                j++;
+            }
+        }
+        return arr;
+    }
 }
