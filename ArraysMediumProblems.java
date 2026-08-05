@@ -109,5 +109,60 @@ public class ArraysMediumProblems {
     }
     //kya bevkoofi hai if you are giving i and j then pass mid and low and if u are giving arr[i] and arr[j] them pass arr[mid] arr[high]
 
+ //Problem 3:  Out of Integer array of size n, return the majority element of the array.
+    //Brute 
+    //TC - O(N^2) SC - O(1)
+    public static int majorityElement(int[] arr) {
+        int n = arr.length;
+       
+        for(int i = 0; i < arr.length; i++) {
+            int count = 0;
+            for(int j = 0; j < arr.length; j++) {
+                if (arr[i] == arr[j]) {
+                    count++;
+                }
+            }
+            if(n/2 < count) {
+                return arr[i];
+
+            }
+        }
+        return -1;
+    }
+
+    //Better 
+    //TC - O(N) + O(K) where k <= n so O(n) SC - O(n)
+    public static int majorityElement2(int[] arr)  {
+       Map<Integer, Integer> map = new HashMap<>();
+       for(int num: arr) {
+        map.put(num, map.getOrDefault(num, 0) + 1);
+       }
+     
+       for(Map.Entry<Integer, Integer> entry: map.entrySet()) {
+           if(entry.getValue() > arr.length / 2) {
+            return entry.getKey(); 
+           }
+       }
+       return -1;
+    }
+
+    //optimal - Moore's Voting algorithm
+    //TC - O(N) SC - O(1)
+    public static int majorityElement3(int[] arr) {
+        int majority = 0;
+        int count = 0;
+        for(int num: arr) {
+            if (count == 0) majority = num;
+            if(majority == num) count++;
+            else count--;
+            
+        }
+        count = 0;
+        for(int num: arr) {
+            if (num == majority) count++;
+        }
+        
+        return (count > arr.length/2) ? majority : -1;
+    }
 
 }
