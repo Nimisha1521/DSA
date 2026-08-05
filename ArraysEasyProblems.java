@@ -549,4 +549,20 @@ public class ArraysEasyProblems {
         }
         return xor1 ^ xor2;
     }
+
+//Problem 15: Maximum consecutive ones 
+    //brute = better = optimal 
+    public static int maximumConsecutiveOnes(int[] arr) {
+        int count = 0;
+        int maxCount = 0;
+        for (int num : arr) {
+            if (num == 1) {
+                count++;
+                maxCount = Math.max(maxCount, count);
+            } else {
+                count = 0;
+            }
+        }
+        return maxCount;
+    }
 }
