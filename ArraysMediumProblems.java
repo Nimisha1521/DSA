@@ -16,7 +16,7 @@ public class ArraysMediumProblems {
         return new int[] {};
     }
 
-    //better 
+    //optimal solution for unsorted array 
     public static int[] twoSum2(int[] arr, int target) {
         Map<Integer, Integer> map = new HashMap<>();
 
@@ -30,7 +30,7 @@ public class ArraysMediumProblems {
         return new int[] {};
     }
 
-    //optimal ]
+    //optimal solution for sorted array 
     public static int[] twoSum3(int[] arr, int target) {
         Arrays.sort(arr);
         int left = 0; 
