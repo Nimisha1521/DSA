@@ -5,6 +5,7 @@ import java.util.Map;
 public class ArraysMediumProblems {
 //Problem 1: Two sum 
     //Brute force 
+    //TC - O(N^2) SC - O(1)
     public static int[] twoSum1(int[] arr, int target) {
         for(int i = 0; i < arr.length; i++) {
             for(int j = i; j < arr.length; j++)  {
@@ -17,6 +18,7 @@ public class ArraysMediumProblems {
     }
 
     //optimal solution for unsorted array 
+    //TC - O(N) SC - O(N)
     public static int[] twoSum2(int[] arr, int target) {
         Map<Integer, Integer> map = new HashMap<>();
 
@@ -31,6 +33,7 @@ public class ArraysMediumProblems {
     }
 
     //optimal solution for sorted array 
+    //TC - O(NlogN) + O(N) = O(NlogN) SC - O(1)
     public static int[] twoSum3(int[] arr, int target) {
         Arrays.sort(arr);
         int left = 0; 
