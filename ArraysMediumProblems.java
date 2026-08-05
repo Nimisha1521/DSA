@@ -53,4 +53,61 @@ public class ArraysMediumProblems {
 
     }
 
+//Problem 2: Sort the array in non-decreasing order where array consist of only 0, 1, or 2.
+    //Brute 
+    //use merge sort 
+    //TC - O(nlogn) SC - O(n)
+
+    //Better 
+    //TC - O(2N) SC - O(1)
+    public static int[] sortColors2(int[] arr) {
+        int count0 = 0;
+        int count1 = 0;
+        
+        for(int num: arr) {
+            if (num == 0) count0++; 
+            else if ( num == 1) count1++; 
+            
+        }
+        for(int i = 0; i < count0; i++) {
+            arr[i] = 0;
+        }
+        for(int i = count0; i < count0 + count1; i++) {
+            arr[i] = 1;
+        }
+        for(int i = count0 + count1; i < arr.length; i++) {
+            arr[i] = 2;
+        }
+        return arr;
+    }
+
+    //optimal - Dutch National Flag Algorithm 
+    //TC - O(N) SC - O(1)
+    public static int[] sortColors3(int[] arr) {
+        int low = 0; 
+        int mid = 0;
+        int high = arr.length-1;
+        while (mid <= high) {
+            if(arr[mid] == 0) {
+                swap(arr, low, mid);
+                low++;
+                mid++;
+            } else if(arr[mid] == 1) {
+                mid++;
+            } else {
+                swap(arr, mid, high); 
+                    high--;
+                }
+            }
+            return arr;
+    }
+        
+    public static void swap(int[] arr, int i, int j) {
+        int temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+    }
+    //kya bevkoofi hai if you are giving i and j then pass mid and low and if u are giving arr[i] and arr[j] them pass arr[mid] arr[high]
+
+
 }
