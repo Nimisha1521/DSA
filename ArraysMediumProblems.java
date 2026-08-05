@@ -366,6 +366,35 @@ The rearranged array begins with a positive integer.*/
         return result;
     }
 
-    
+//Problem 8: 2nd variety -  where no of positives and negatives are not equal 
+    // TC - O(N) SC - O(2N)
+    public static int[] rearrange3(int[] arr) {
+        List<Integer> positive = new ArrayList<>();
+        List<Integer> negative = new ArrayList<>();
+        int pos = 0;
+        int neg = 0;
+        for(int num: arr) {
+            if(num > 0) {
+              positive.add(num);
+            } else {
+              negative.add(num);
+            }
+        }
+        pos = 0;
+        neg = 0; 
+        int i = 0;
+        while(pos < positive.size() && neg < negative.size()) {
+            arr[i++] = positive.get(pos++);
+            arr[i++] = negative.get(neg++);
+        }
+        while(pos < positive.size()) {
+            arr[i++] = positive.get(pos++);
+        }
+        while(neg < negative.size()) {
+            arr[i++] = negative.get(neg++);
+        }
+        
+        return arr;
+    }
     
 }
