@@ -234,7 +234,6 @@ public class ArraysEasyProblems {
     }
 
     //optimal 
-    //TC - O(n)  SC - O(1)
     public static int[] rotateLeftByK2(int[] arr, int k) {
 
     k = k % arr.length;
@@ -257,4 +256,52 @@ public class ArraysEasyProblems {
     }
 }
 
+//Problem 8: rotating the array by k places th the right 
+    //Brute force 
+    public static int[] rotateRightByK1(int[] arr, int k) {
+        int n = arr.length;
+        k = k%n;
+        int[] temp = new int[k];
+        for(int i=n-k; i < n; i++) {
+            temp[i - (n-k)] = arr[i];
+        }
+        for(int i=k; i < n; i++) {
+            arr[i] = arr[i-k];
+        }
+        for(int i=0; i < k; i++) {
+            arr[i] = temp[i];
+        }
+        return arr;
+    }  
+   
+    public static void rightRotate(int[] arr, int k) {
+
+        int n = arr.length;
+        k = k % n;
+        int[] temp = new int[n];
+        int index = 0;
+        for (int i = n - k; i < n; i++) {
+            temp[index] = arr[i];
+            index++;
+        }
+        for (int i = 0; i < n - k; i++) {
+            temp[index] = arr[i];
+            index++;
+        }
+        for (int i = 0; i < n; i++) {
+            arr[i] = temp[i];
+        }
+    }
+   
+    //optimal 
+    public static int[] rotateRightByK2(int[] arr, int k) {
+
+    k = k % arr.length;
+    
+    reverse(arr, 0, arr.length - k - 1);
+    reverse(arr, k - 1, arr.length - 1);
+    reverse(arr, 0, arr.length - 1);
+
+    return arr;
+}
 }
