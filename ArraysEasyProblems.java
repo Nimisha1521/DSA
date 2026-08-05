@@ -194,4 +194,67 @@ public class ArraysEasyProblems {
        arr[n-1] = first;
         
     } 
+
+//Problem 7:rotating the array by k places to the left 
+    //Brute force 
+    public static int[] rotateLeftByK1(int[] arr, int k) {
+        int n = arr.length;
+        k = k%n;
+        int[] temp = new int[k];
+        for(int i=0; i < k; i++) {
+            temp[i] = arr[i];
+        }
+        for(int i=k; i < n; i++) {
+            arr[i-k] = arr[i];
+        }
+        for(int i=n-k; i < n; i++) {
+            arr[i] = temp[i - (n-k)];
+        }
+        return arr;
+    }
+
+    public static void leftRotate(int[] arr, int k) {
+        int n = arr.length;
+        k = k % n;
+        int[] temp = new int[n];
+        int index = 0;
+        for (int i = k; i < n; i++) {
+        temp[index] = arr[i];
+        index++;
+        }
+
+        for (int i = 0; i < k; i++) {
+            temp[index] = arr[i];
+            index++;
+        }
+        for (int i = 0; i < n; i++) {
+            arr[i] = temp[i];
+        
+        }
+    }
+
+    //optimal 
+    //TC - O(n)  SC - O(1)
+    public static int[] rotateLeftByK2(int[] arr, int k) {
+
+    k = k % arr.length;
+
+    reverse(arr, 0, k - 1);
+    reverse(arr, k, arr.length - 1);
+    reverse(arr, 0, arr.length - 1);
+
+    return arr;
+}
+
+    public static void reverse(int[] arr, int start, int end) {
+        while(start < end) {
+        int temp = arr[start];
+        arr[start] = arr[end];
+        arr[end] = temp;
+
+        start++;
+        end--;
+    }
+}
+
 }
