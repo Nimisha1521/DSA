@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -352,7 +353,7 @@ public class ArraysEasyProblems {
     }
 
  //Problem 11: Union of two sorted arrays 
-    //Brute force TC = O(n + m + k) => O(n+m) because k is small SC = O(2k) => O(n+m) the size of set and union is the same as k and where k <= n + m 
+    //Brute force 
     public static int[] unionSortedArrays1(int[] arr1, int[] arr2) {
         Set<Integer> set = new TreeSet<>();
         
@@ -407,4 +408,33 @@ public class ArraysEasyProblems {
         return union;
     }
 
+//Problem 12: Union of two unsorted arrays 
+    //Brute force 
+    public static List<Integer>  unionUnsortedArrays1(int[] arr1, int[] arr2) {
+        List<Integer> union = new ArrayList<>();
+        for(int i = 0; i < arr1.length; i++) {
+            if (!union.contains(arr1[i])) {
+                union.add(arr1[i]);
+            }
+        }
+        for(int j = 0; j < arr2.length; j++) {
+            if (!union.contains(arr2[j])) {
+                union.add(arr2[j]);
+            }
+        }
+        return union;
+    }
+
+    //optimal 
+    public static List<Integer> unionUnsortedArrays2(int[] arr1, int[] arr2) {
+        Set<Integer> set = new HashSet<>();
+        
+        for(int i = 0; i < arr1.length; i++) {
+            set.add(arr1[i]);
+        }
+        for(int i = 0; i < arr2.length; i++) {
+            set.add(arr2[i]);
+        }
+        return new ArrayList<>(set);  //calls the arraylist constructor, it means create a new arraylist and copy the elements of set into it 
+    }
 }
