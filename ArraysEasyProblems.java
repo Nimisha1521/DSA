@@ -437,4 +437,41 @@ public class ArraysEasyProblems {
         }
         return new ArrayList<>(set);  //calls the arraylist constructor, it means create a new arraylist and copy the elements of set into it 
     }
+
+//Problem 13: Intersection of two sorted arrays 
+    //Brute 
+    public static List<Integer> intersectionSortedArrays1(int[] arr1, int[] arr2) {
+        List<Integer> intersection = new ArrayList<>();
+        int[] visibility = new int[arr2.length];
+        for(int i = 0; i < arr1.length; i++) {
+            for(int j = 0; j < arr2.length; j++) {
+                if (visibility[j] == 1) continue;
+               if(arr1[i] == arr2[j] && visibility[j] == 0) {
+                  intersection.add(arr2[j]);
+                  visibility[j] = 1;
+                  break;
+               }
+            }
+        }
+        return intersection;
+    }
+
+    //optimal 
+    public static List<Integer> intersectionSortedArrays2(int[] arr1, int[] arr2) {
+     List<Integer> intersection = new ArrayList<>();
+        int i = 0;
+        int j = 0;
+        while(i < arr1.length && j < arr2.length) {
+            if(arr1[i] == arr2[j]) {
+                intersection.add(arr2[j]);
+                i++;
+                j++;
+            } else if (arr1[i] > arr2[j]) {
+                j++;
+            } else {
+                i++;
+            }
+        }
+            return intersection;
+    }
 }
