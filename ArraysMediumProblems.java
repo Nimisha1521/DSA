@@ -213,4 +213,80 @@ public class ArraysMediumProblems {
         return maxSum;
     }
 
+//Problem 5:  find the subarray with the largest sum and return the sum of the elements present in that subarray.
+    //Brute 
+    //TC - O(N^3) SC - O(1)
+    public static void kadaneAlgo4(int[] arr) {
+        int maxSum = Integer.MIN_VALUE;
+        int start = 0; 
+        int end = 0;
+        for(int i = 0; i < arr.length; i++) {
+            for(int j = i; j < arr.length; j++) {
+                int sum = 0;
+                for(int k = i; k <= j; k++) {
+                    sum += k;
+                }
+                if (maxSum < sum) {
+                    maxSum = sum;
+                    start = i;
+                    end = j;
+                }
+            //     maxSum = Math.max(maxSum, sum);
+            //     start = i;
+            //     end = j;
+            // }
+            
+        }
+        
+    }
+    for(int i = start; i <= end; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+
+    //Better 
+    //TC - O(N^2) SC - O(1)
+    public static void kadaneAlgo5(int[] arr) {
+        int maxSum = Integer.MIN_VALUE;
+        int start = 0;
+        int end = 0;
+        for(int i = 0; i < arr.length; i++) {
+            int sum = 0;
+            for(int j = i; j < arr.length; j++) {
+                sum += arr[j];
+                if (maxSum < sum) {
+                    maxSum = sum;
+                    start = i;
+                    end = j;
+                }
+            }
+        }
+        for(int i = start; i <= end; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+
+    //optimal 
+    //TC - O(N) SC - O(1)
+    public static int kadaneAlgo6(int[] arr) {
+        int maxSum = arr[0];
+        int currSum = 0;
+        int start = 0;
+        int end = 0;
+        for(int i = 0; i < arr.length; i++) {
+            currSum+=arr[i];
+            if (maxSum < currSum) {
+                maxSum = currSum;
+                end++;
+
+            }
+
+            if(currSum < 0) {
+                currSum = 0;
+                start = i;
+            }
+        }
+        return maxSum;
+    }
+
 }
