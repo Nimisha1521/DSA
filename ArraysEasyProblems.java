@@ -1,7 +1,9 @@
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
@@ -473,5 +475,78 @@ public class ArraysEasyProblems {
             }
         }
             return intersection;
+    }
+
+//Problem 14: Find missing number 
+    //Brute 
+    public static int findMissingNumber1(int[] arr) {
+        for(int i = 0; i < arr.length + 1; i++) {
+            int flag = 0;
+            for(int j = 0; j < arr.length; j++) {
+                if (i == arr[j]) {
+                    flag =1;
+                    break;
+                }
+            }
+            if (flag == 0) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    //better1 - using hashmap
+    public static int findMissingNumber2(int[] arr) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for(int i = 0; i < arr.length+1; i++) {
+            map.put(i, 1);
+        }
+        for(int num : arr) {
+            if (map.containsKey(num))  {
+                map.remove(num);
+            }  
+        }
+        return map.keySet().iterator().next();
+    }
+
+    //better2 - using hasharray prefer this for better instead of hashmap
+    public static int findMissingNumber3(int[] arr) {
+        int[] hash = new int[arr.length+1];
+        
+        for(int i = 0; i < arr.length; i++) {
+            hash[arr[i]]++;
+        }
+        for(int i = 0; i < arr.length+1; i++) {
+            if (hash[i] == 0)  {
+               return i;
+            }  
+        }
+        return -1;
+    } 
+    
+    //optimal1 - using sum function 
+    public static int findMissingNumber4(int[] arr) {
+       int n = arr.length;
+       int totalSum = (n * (n+1)) / 2;
+       int expectedSum = 0; 
+       for(int num: arr) {
+        expectedSum += num;
+       }
+       int result = totalSum - expectedSum;
+       return result;
+    }
+
+    //optimal2 - using XOR function 
+    public static int findMissingNumber5(int[] arr) {
+        int n = arr.length;
+        int xor1 = 0;
+        int xor2 = 0;
+        for(int i = 0; i < n+1; i++) {
+            xor1 = xor1 ^ i;
+        }
+        for (int num: arr) {
+            xor2 = xor2 ^ num;
+        }
+        return xor1 ^ xor2;
     }
 }
