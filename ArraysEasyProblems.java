@@ -624,4 +624,60 @@ public class ArraysEasyProblems {
         return xor;
     }
 
+//Problem 17:Longest Subarray with sum k
+    //Brute 
+    public static int longestSubarrayWithSumK1(int[] arr, int k) {
+        int maxLen = 0;
+        for(int i = 0; i < arr.length; i++) {
+            int sum = 0;
+            for(int j = i; j < arr.length; j++) {
+                sum = sum + arr[j]; //here we were also adding another loop from i to j which would give the sum of exact subarray it was making the time complexity as o(n^3) but there was no need because we are doing the summation of the every possible element that could form the subarray from this line
+                if (sum == k) {
+                    maxLen = Math.max(maxLen, j-i+1);
+                }
+            }
+           }
+        return maxLen;
+    }   
+
+    //better 
+    public static int longestSubarrayWithSumK2(int[] arr, int k) {
+        Map<Integer, Integer> map = new HashMap<>();
+        int sum = 0; 
+        int maxLen = 0;
+        for(int i = 0; i < arr.length; i++) {
+            sum += arr[i];
+            if (sum == k) {
+                maxLen = Math.max(maxLen, i+1);
+            }
+            if(map.containsKey(sum - k)) {
+                maxLen = Math.max(maxLen, i - map.get(sum - k));
+            }
+            map.putIfAbsent(sum, i);
+        }
+        return maxLen;
+
+    }
+
+    //optimal
+    public static int longestSubarrayWithSumK3(int[] arr, int k) {
+        int left  = 0; 
+        int right = 1;
+        int maxLen =0;
+        int sum = arr[0];
+        while(right < arr.length) {
+            
+            while(left <= right && sum > k) {
+                sum -= arr[left];
+                left++;
+            }
+            if (sum == k) {
+                maxLen = Math.max(maxLen, right - left +1);
+            }
+            right++;
+            
+        }
+        return maxLen;
+    }
+
 }
