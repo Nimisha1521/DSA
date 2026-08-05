@@ -165,4 +165,49 @@ public class ArraysMediumProblems {
         return (count > arr.length/2) ? majority : -1;
     }
 
+//Kadane algorithm 
+    //Brute 
+    public static int kadaneAlgo1(int[] arr) {
+        int maxSum = Integer.MIN_VALUE;
+        for(int i = 0; i < arr.length; i++) {
+            for(int j = i; j < arr.length; j++) {
+                int sum = 0;
+                for(int k = i; k < j; k++) {
+                    sum += k;
+                }
+                maxSum = Math.max(maxSum, sum);
+            }
+            
+        }
+        return maxSum;
+    }
+
+    //Better
+    public static int kadaneAlgo2(int[] arr) {
+        int maxSum = Integer.MIN_VALUE;
+        for(int i = 0; i < arr.length; i++) {
+            int sum = 0;
+            for(int j = i; j < arr.length; j++) {
+                sum += arr[j];
+                maxSum = Math.max(maxSum, sum);
+            }
+        }
+        return maxSum;
+    }
+
+    //optimal 
+    public static int kadaneAlgo3(int[] arr) {
+        int maxSum = arr[0];
+        int currSum = 0;
+        for(int num: arr) {
+            currSum+=num;
+            maxSum = Math.max(maxSum, currSum);
+
+            if(currSum < 0) {
+                currSum = 0;
+            }
+        }
+        return maxSum;
+    }
+
 }
