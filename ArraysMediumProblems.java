@@ -3,8 +3,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class ArraysMediumProblems {
 //Problem 1: Two sum 
@@ -439,4 +441,82 @@ The rearranged array begins with a positive integer.*/
         return result;
     }
 
-}
+//Problem 10: Longest Consecutive sequence in an array 
+    //Brute 
+    //TC - O(N^3) SC - O(1)
+    public static boolean linearSearchArr(int[] arr, int target) {
+        for(int num: arr) {
+            if(num == target) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public static int longestConsecutiveSequence1(int[] arr) {
+        if (arr.length == 0) {
+            return 0;
+        }
+        int max = 1;
+        for(int i = 0; i < arr.length; i++) {
+            int count = 1;
+           while(linearSearch(arr, arr[i] + 1)) {
+            count++;
+            arr[i]++;
+           }
+           max = Math.max(max, count);
+            }
+            return max;
+        }
+
+    //better
+    //TC - O(NlogN) SC - O(1)
+    public static int longestConsecutiveSequence2(int[] arr) {
+        if (arr.length == 0) return 0;
+
+        Arrays.sort(arr);
+        int max = 1;
+        int count = 1;
+        int beforeElement = arr[0];
+        
+        for(int num: arr) {
+            if (num == beforeElement) continue;
+            if(num - 1 == beforeElement) {
+                count++;   
+            } else {
+                max = Math.max(max, count);
+                count = 1;
+            }
+            beforeElement = num;
+        }
+        max = Math.max(max, count);
+
+        return max;
+    }
+
+    //optimal
+    //TC - O(N) SC - O(N)
+    
+    public static int longestConsecutiveSequence3(int[] arr) {
+        if (arr.length == 0) return 0;
+        Set<Integer> set = new HashSet<>();
+        for(int num: arr) {
+            set.add(num);
+        }
+        int max = 1; 
+       
+        for(int num: set) {
+            int count = 1;
+            if(!set.contains(num-1)) {
+               while (set.contains(num + 1)) {
+                count++;
+                num++;
+               }
+               max = Math.max(max, count);
+              
+            }
+        }
+        
+        return max;
+    }
+    }
+
