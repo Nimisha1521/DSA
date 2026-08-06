@@ -1,5 +1,7 @@
+import java.text.CollationElementIterator;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -397,4 +399,44 @@ The rearranged array begins with a positive integer.*/
         return arr;
     }
     
+//Problem 9: Given an integer array nums, return a list of all the leaders in the array.
+    //Brute Force
+    //TC - O(N^2) SC - O(1) and SC -  O(N) including the output list
+    public static List<Integer> leadersOfArray1(int[] arr) {
+        List<Integer> result = new ArrayList<>();
+        
+        for(int i = 0; i < arr.length; i++) {
+            boolean flag = true;
+            for(int j = i+1; j < arr.length; j++) {
+                if (arr[i] < arr[j]) {
+                    flag = false;
+                    break;
+                }
+            }
+            
+            if (flag) {
+                result.add(arr[i]);
+            }
+        }
+        
+        return result;
+    }
+    
+    //optimal 
+    //TC - O(N) SC - O(1) and SC -  O(N) including the output list 
+    public static List<Integer> leadersOfArray2(int[] arr) {
+        List<Integer> result = new ArrayList<>();
+        int max = arr[arr.length - 1];
+        result.add(max);
+        
+        for(int i = arr.length - 2; i >= 0; i--) {
+            if (arr[i] >= max) {
+                max = arr[i];
+                result.add(arr[i]);
+            }
+        }
+        Collections.reverse(result);
+        return result;
+    }
+
 }
