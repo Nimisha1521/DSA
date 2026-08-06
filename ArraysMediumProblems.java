@@ -518,5 +518,12 @@ The rearranged array begins with a positive integer.*/
         
         return max;
     }
+    
+//Problem 11: Given an m x n integer matrix, if an element is 0, set its entire row and column to 0. You must do it in place.
+    //brute
+    public static void setZeroes(int[] arr) {
+        int n = arr.length;
+        int m = arr[0].length;
     }
+}
 
