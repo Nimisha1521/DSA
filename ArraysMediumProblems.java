@@ -521,9 +521,99 @@ The rearranged array begins with a positive integer.*/
     
 //Problem 11: Given an m x n integer matrix, if an element is 0, set its entire row and column to 0. You must do it in place.
     //brute
-    public static void setZeroes(int[] arr) {
+    public static void markRow(int[][] arr, int row) {
+        int m = arr[0].length;
+        for(int j = 0; j < m; j++) {
+            if(arr[row][j] != 0)
+            arr[row][j] = -1;
+        }
+    }
+    public static void markColumn(int[][] arr, int column) {
+        int n = arr.length;
+        for(int i = 0; i < n; i++) {
+            if(arr[i][column] != 0)
+            arr[i][column] = -1;
+        }
+    }
+    public static void setZeroes1(int[][] arr) {
         int n = arr.length;
         int m = arr[0].length;
+        
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < m; j++) {
+                if (arr[i][j] == 0) {
+                    markRow(arr, i);
+                    markColumn(arr, j);
+                }
+            }
+        }
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < m; j++) {
+                if (arr[i][j] == -1) {
+                    arr[i][j] = 0;
+                }
+            }
+        }
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < m; j++) {
+                System.out.println(arr[i][j] + " ");
+            }
+
+            }
+
     }
+
+    //better 
+    public static void setZeroes2(int[][] arr) {
+        int n = arr.length;
+        int m = arr[0].length;
+        int[] row = new int[n];
+       
+        int[] col = new int[m];
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < m; j++) {
+                if (arr[i][j] == 0) {
+                    row[i] = 1;
+                    col[j] = 1;
+                }
+            }
+    }
+    for(int i = 0; i < n; i++) {
+            for(int j = 0; j < m; j++) {
+                if (row[i] == 1 || col[j] == 1) {
+                    arr[i][j] = 0;
+                }
+            }
+    }
+
 }
+    
+    //optimal
+    public static void setZeroes3(int[][] arr) {
+        int n = arr.length;
+        int m = arr[0].length;
+        int[] row = new int[n];
+       
+        int[] col = new int[m];
+        int rowp = 0;
+        int colp = m - 1;
+        
+        while (rowp > n && colp >= 0) {
+                if (arr[rowp][colp] == 0) {
+                    row[rowp] = 1;
+                    col[colp] = 1;
+                }
+                rowp++;
+                colp--;
+            }
+        while(rowp > n && colp >= 0) {
+                if (row[rowp] == 1 || col[colp] == 1) {
+                    arr[rowp][colp] = 0;
+                }
+            }
+    }
+        
+    }
+
+    }
 
