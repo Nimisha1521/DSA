@@ -621,5 +621,43 @@ The rearranged array begins with a positive integer.*/
         }
     }
 
+//Problem 12: Given an N * N 2D integer matrix, rotate the matrix by 90 degrees clockwise.The rotation must be done in place, meaning the input 2D matrix must be modified directly.
+    //Brute 
+    //TC - O(N*N)    SC - O(N*N)
+    public static int[][] rotate90I(int[][] arr) {
+        int n = arr.length;
+        int m = arr[0].length;
+        int[][] result = new int[n][m];
+        
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < m; j++) {
+                result[j][n-i-1] = arr[i][j];
+            }
+        }
+        return result;
+    }
+
+    //Optimal 
+    //TC = O(N*N)    SC - O(1)sz
+    public static int[][] rotate90II(int[][] arr) {
+        int n = arr.length;
+        int m = arr[0].length;
+        
+        for(int i = 0; i < n-1; i++) {
+            for(int j = i+1; j < m; j++) {
+                int temp = arr[i][j];
+                arr[i][j] = arr[j][i];
+                arr[j][i] = temp;
+            }
+        }
+        for(int i = 0; i < n; i++) {
+            for(int j = 0; j < m/2; j++) {
+                int temp = arr[i][j];
+                arr[i][j] = arr[i][m-j-1];
+                arr[i][m-j-1] = temp;
+            }
+        
+        return arr;
+    }
 }
 
