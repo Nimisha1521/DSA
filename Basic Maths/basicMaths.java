@@ -1,0 +1,56 @@
+public class basicMaths {
+    
+    //1.Count all the digits of the number 
+    public static int countDigits(int num) {
+        int count = 0;
+        while(num != 0) {
+            num = num/10;
+            count++;
+        }
+        return count;
+    }
+ 
+    //2.Count number of odd digits in a number 
+    public static int countOdd(int num) {
+        int count = 0;
+        while(num != 0) {
+            int n = num % 10;
+            num = num/10;
+            
+            if (n % 2 != 0) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    //3.Reverse the number 
+    public static int reverse(int num) {
+        int reverseNum = 0;
+        while(num != 0) {
+            int n = num%10;
+            reverseNum = reverseNum*10 + n;
+            num = num/10;
+        }
+        return reverseNum;
+    }
+
+    //Palindrome Number 
+    public static boolean palindrome(int num) {
+        int originalNum = num;
+        int reverseNum = 0;
+        while(num != 0) {
+            int n = num%10;
+            reverseNum = reverseNum*10 + n;
+            num = num/10;
+        }
+        if (reverseNum == originalNum) {
+            return true;
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(palindrome((121)));
+    }
+}
