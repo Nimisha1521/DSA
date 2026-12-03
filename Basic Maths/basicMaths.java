@@ -35,7 +35,7 @@ public class basicMaths {
         return reverseNum;
     }
 
-    //Palindrome Number 
+    //4.Palindrome Number 
     public static boolean palindrome(int num) {
         int originalNum = num;
         int reverseNum = 0;
@@ -50,7 +50,20 @@ public class basicMaths {
         return false;
     }
 
+    //5.Return the largest digit in a number
+    public static int largestDigit(int num) {
+        int largest = 0;
+        while(num != 0) {
+            int n = num%10;
+            if (largest < n) {
+                largest = n;
+            }
+            num = num/10;
+        }
+        return largest;
+    }
+
     public static void main(String[] args) {
-        System.out.println(palindrome((121)));
+        System.out.println(largestDigit((4544)));
     }
 }
