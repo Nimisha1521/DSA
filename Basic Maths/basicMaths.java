@@ -63,7 +63,20 @@ public class basicMaths {
         return largest;
     }
 
+    //6.Factorial of a given number
+    public static int fact(int num) {
+        int factorial = 1;
+        if (num == 0 || num == 1) {
+            return 1;
+        }
+        for(int i = 1; i <= num; i++) {
+            factorial = factorial * i;
+        }
+        return factorial;
+
+    }
+
     public static void main(String[] args) {
-        System.out.println(largestDigit((4544)));
+        System.out.println(fact((5)));
     }
 }
