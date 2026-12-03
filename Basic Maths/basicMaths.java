@@ -1,3 +1,4 @@
+import java.lang.Math;
 public class basicMaths {
     
     //1.Count all the digits of the number 
@@ -76,7 +77,22 @@ public class basicMaths {
 
     }
 
+    //7.Check if a number is armstrong
+    public static boolean armstrong(int num) {
+        int originalNum = num;
+        int armNum = 0;
+        while(num != 0) {
+            int n = num%10;
+            armNum += Math.pow(n, 3);
+            num = num/10;
+        }
+        if (armNum == originalNum) {
+            return true;
+        }
+        return false;
+    }
+
     public static void main(String[] args) {
-        System.out.println(fact((5)));
+        System.out.println(armstrong((370)));
     }
 }
